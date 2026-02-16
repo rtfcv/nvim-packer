@@ -34,10 +34,13 @@ vim.opt.list = true           -- render whitespaces
 vim.opt.listchars:append('lead:-')
 vim.opt.listchars:append('tab:>-')
 
-vim.opt.signcolumn = 'auto:9'                         -- use up to 9 chars on displaying signs on the left
+vim.opt.signcolumn = 'auto:9'                           -- use up to 9 chars on displaying signs on the left
 
 vim.opt.clipboard:prepend({ 'unnamedplus', 'unnamed' }) -- use clipboard as unnamed buffer
-vim.opt.mouse:prepend('a')                            -- use mouse on everything
+vim.opt.mouse:prepend('a')                              -- use mouse on everything
 
-vim.opt.fencs:remove('latin1')                        -- additional encodings
-vim.opt.fencs:append({ 'sjis', 'eucjp', 'latin1' })   -- additional encodings
+vim.opt.fencs:remove('latin1')                          -- additional encodings
+vim.opt.fencs:append({ 'sjis', 'eucjp', 'latin1' })     -- additional encodings
+
+vim.cmd [[autocmd BufEnter * RainbowParentheses]]
+vim.g['rainbow#pairs'] = { { '(', ')' }, { '[', ']' }, { '[[', ']]' }, { '{', '}' } }

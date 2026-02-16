@@ -32,15 +32,13 @@ local packer_configs = {
 myplugins.init = packer.init(packer_configs)
 myplugins.startup = packer.startup(
     function()
-        use 'wbthomason/packer.nvim' -- Packer can manage itself
+        use 'wbthomason/packer.nvim'   -- Packer can manage itself
 
-        use 'neovim/nvim-lspconfig' -- lsp configuration collection
+        use 'neovim/nvim-lspconfig'    -- lsp configuration collection
         use 'pepo-le/win-ime-con.nvim' -- manage on-offs for IME
         use 'jlanzarotta/bufexplorer'
 
         use 'junegunn/rainbow_parentheses.vim' -- color parenthesis
-        vim.cmd [[autocmd BufEnter * RainbowParentheses]]
-        vim.g['rainbow#pairs'] = { { '(', ')' }, { '[', ']' }, { '[[', ']]' }, { '{', '}' } }
 
         -- use 'ctrlpvim/ctrlp.vim'
         -- vim.g['ctrlp_cmd'] = 'CtrlPBuffer'
