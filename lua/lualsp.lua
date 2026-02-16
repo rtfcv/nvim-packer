@@ -19,7 +19,7 @@ local runtime_path = vim.split(package.path, ';')
 table.insert(runtime_path, "lua/?.lua")
 table.insert(runtime_path, "lua/?/init.lua")
 
-require 'lspconfig'.lua_ls.setup {
+vim.lsp.config.lua_ls = {
     on_attach = my.on_attach,
     -- cmd = {sumneko_binary, "-E", sumneko_root_path .. "/main.lua"};
     settings = {
@@ -45,3 +45,11 @@ require 'lspconfig'.lua_ls.setup {
         },
     },
 }
+
+-- Start lua_ls automatically for Lua buffers
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "lua",
+    callback = function(args)
+        vim.lsp.start(vim.lsp.config.lua_ls, { bufnr = args.buf })
+    end,
+})

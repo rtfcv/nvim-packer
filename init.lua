@@ -20,17 +20,17 @@ vim.api.nvim_set_keymap('t', [[<C-w>N]], [[<C-\><C-n>]], { noremap = true, silen
 
 
 -- ordinary settings
-vim.opt.number = true         -- show line number
-vim.opt.cursorline = true     -- highlight cursor
-vim.opt.termguicolors = false -- use full color
+vim.opt.number = true        -- show line number
+vim.opt.cursorline = true    -- highlight cursor
+vim.opt.termguicolors = true -- use full color
 
-vim.opt.ignorecase = true     -- ignore case
-vim.opt.smartcase = true      -- do mind case if a letter is capitalized
+vim.opt.ignorecase = true    -- ignore case
+vim.opt.smartcase = true     -- do mind case if a letter is capitalized
 
-vim.opt.expandtab = true      -- convert tabs into space
-vim.opt.shiftwidth = 4        -- width of a tab
+vim.opt.expandtab = true     -- convert tabs into space
+vim.opt.shiftwidth = 4       -- width of a tab
 
-vim.opt.list = true           -- render whitespaces
+vim.opt.list = true          -- render whitespaces
 vim.opt.listchars:append('lead:-')
 vim.opt.listchars:append('tab:>-')
 
