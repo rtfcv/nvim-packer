@@ -42,5 +42,5 @@ vim.opt.mouse:prepend('a')                              -- use mouse on everythi
 vim.opt.fencs:remove('latin1')                          -- additional encodings
 vim.opt.fencs:append({ 'sjis', 'eucjp', 'latin1' })     -- additional encodings
 
-vim.cmd [[autocmd BufEnter * RainbowParentheses]]
+vim.api.nvim_create_autocmd("BufEnter", { pattern = "*", command = "RainbowParentheses", })
 vim.g['rainbow#pairs'] = { { '(', ')' }, { '[', ']' }, { '[[', ']]' }, { '{', '}' } }
